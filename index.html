@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipografía Cinética Studio ULTRA — Editorial, Maximalista, Victoriano & Gótico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Rubik+Bubbles&family=Shrikhand&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0c12;
+      --panel: #17141e;
+      --panel-2: #211c2b;
+      --panel-3: #2b2437;
+      --ink: #f6f1e9;
+      --muted: #b0a6bc;
+      --accent: #e5b567;
+      --accent-2: #ff5fa2;
+      --border: rgba(246, 241, 233, 0.12);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(229, 181, 103, 0.12), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(255, 95, 162, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(105, 183, 255, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      padding: 14px;
+    }
+
+    .studio {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.96fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .studio { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: rgba(23, 20, 30, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #141016;
+      display: grid;
+      place-items: center;
+      font-family: "UnifrakturMaguntia", serif;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .stage-header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stage-header .sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(229, 181, 103, 0.12);
+      border: 1px solid rgba(229, 181, 103, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      background:
+        linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.02) 25%, transparent 25%),
+        #0b090e;
+      background-size: 24px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      min-height: 520px;
+    }
+
+    #posterCanvas {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #posterCanvas:active {
+      cursor: grabbing;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      background: var(--panel-2);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--panel-3);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(229, 181, 103, 0.45);
+    }
+
+    .tab-pane {
+      display: none;
+      gap: 11px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tab-pane.active {
+      display: grid;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    textarea:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: rgba(229, 181, 103, 0.14);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #16110b;
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-card {
+      padding: 9px 10px;
+      border-radius: 11px;
+      text-align: left;
+      display: grid;
+      gap: 2px;
+    }
+
+    .preset-card small {
+      font-size: 10px;
+      opacity: 0.72;
+      font-weight: 500;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .sticker-btn {
+      padding: 8px 6px;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      border-radius: 11px;
+    }
+
+    .sticker-btn span.emo {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .active-sticker-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .color-pickers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .color-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px;
+      display: grid;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .color-box input[type="color"] {
+      width: 100%;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .slider-label-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slider-val {
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .upload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--panel-2);
+      border: 1px dashed rgba(229, 181, 103, 0.48);
+      border-radius: 11px;
+      padding: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .export-btn {
+      background: linear-gradient(135deg, var(--accent), #f3d299);
+      color: #17120c;
+      border: none;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 13px;
+      width: 100%;
+      box-shadow: 0 12px 28px rgba(229, 181, 103, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--panel-3);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="studio">
+    <!-- Escenario -->
+    <section class="panel">
+      <div class="stage-header">
+        <div class="brand">
+          <div class="brand-badge">G</div>
+          <div>
+            <h1>Tipografía Cinética Studio ULTRA</h1>
+            <span class="sub">Maximalismo · Minimalismo · Victoriano · Gótico · Pop / Riso · Y2K</span>
+          </div>
+        </div>
+        <span class="pill" id="formatLabel">4:5 · Póster (1080×1350)</span>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+      </div>
+      <div class="hint">Tip: Puedes <b>arrastrar cualquier sticker</b> directamente sobre el póster para moverlo.</div>
+
+      <div class="stage-actions">
+        <div class="btn-row">
+          <button id="pauseBtn" class="active">⏸ Pausar</button>
+          <button id="randomAllBtn">🎲 Sorpréndeme</button>
+          <button id="shufflePhraseBtn">✦ Frase</button>
+        </div>
+        <div class="btn-row">
+          <button class="active" data-ratio="4x5">4:5</button>
+          <button data-ratio="9x16">9:16</button>
+          <button data-ratio="1x1">1:1</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel derecho -->
+    <aside class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="estilos">Estilos</button>
+        <button class="tab-btn" data-tab="texto">Texto</button>
+        <button class="tab-btn" data-tab="stickers">Stickers</button>
+        <button class="tab-btn" data-tab="color">Color</button>
+        <button class="tab-btn" data-tab="efectos">Efectos</button>
+      </div>
+
+      <!-- TAB 1: ESTILOS / PRESETS -->
+      <div class="tab-pane active" id="tab-estilos">
+        <label>
+          Estéticas listas (Inspiradas en tus referencias)
+          <div class="grid-2" id="presetButtons"></div>
+        </label>
+
+        <label>
+          Modo cinético
+          <div class="grid-3" id="modeButtons">
+            <button class="active" data-mode="orbit">◎ Órbita</button>
+            <button data-mode="wave">≈ Onda</button>
+            <button data-mode="brutal">▤ Brutal</button>
+            <button data-mode="echo">⧉ Eco</button>
+            <button data-mode="spiral">◌ Espiral</button>
+            <button data-mode="split">◫ Split</button>
+          </div>
+        </label>
+
+        <label>
+          Marco / Bordes
+          <div class="btn-row" id="frameButtons">
+            <button class="active" data-frame="thin">Fino</button>
+            <button data-frame="double">Doble</button>
+            <button data-frame="victorian">Victoriano</button>
+            <button data-frame="wavy">Onda Pop</button>
+            <button data-frame="corners">Esquinas</button>
+            <button data-frame="none">Limpio</button>
+          </div>
+        </label>
+
+        <label>
+          Patrón de fondo
+          <div class="btn-row" id="patternButtons">
+            <button class="active" data-pattern="none">Liso</button>
+            <button data-pattern="stripes">Rayas</button>
+            <button data-pattern="hearts">Corazones</button>
+            <button data-pattern="grid">Retícula</button>
+            <button data-pattern="halftone">Halftone</button>
+            <button data-pattern="clouds">Cielo Y2K</button>
+          </div>
+        </label>
+      </div>
+
+      <!-- TAB 2: TEXTO -->
+      <div class="tab-pane" id="tab-texto">
+        <label>
+          Frase principal
+          <textarea id="phraseInput" maxlength="160">ALWAYS BE CURIOUS</textarea>
+        </label>
+
+        <label>
+          Etiqueta superior (ej. Nº / colección)
+          <input type="text" id="subtitleInput" maxlength="60" value="WONDER MORE · EDITION 01" />
+        </label>
+
+        <label>
+          Firma inferior
+          <input type="text" id="tagInput" maxlength="54" value="FEAR LESS · STUDIO" />
+        </label>
+
+        <label>
+          Tipografía (14 estilos)
+          <select id="fontSelect">
+            <optgroup label="Editorial & Victoriana">
+              <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+              <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+              <option value="'Cinzel Decorative', Georgia, serif">Cinzel Decorative (Victoriano)</option>
+              <option value="'Abril Fatface', serif">Abril Fatface (Vintage)</option>
+            </optgroup>
+            <optgroup label="Gótico & Oscuro">
+              <option value="'UnifrakturMaguntia', Georgia, serif">UnifrakturMaguntia (Gótico)</option>
+            </optgroup>
+            <optgroup label="Maximalismo / Pop / Y2K">
+              <option value="'Shrikhand', cursive">Shrikhand (Retro Groovie)</option>
+              <option value="'Rubik Bubbles', cursive">Rubik Bubbles (Burbuja Y2K)</option>
+              <option value="'Syne', sans-serif">Syne (Vanguardia)</option>
+              <option value="'Anton', sans-serif">Anton (Impacto)</option>
+              <option value="'Bebas Neue', sans-serif">Bebas Neue (Condensada)</option>
+              <option value="'Oswald', sans-serif">Oswald (Cartelera)</option>
+            </optgroup>
+            <optgroup label="Minimalista & Técnica">
+              <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+              <option value="'Inter', sans-serif">Inter</option>
+              <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <div class="btn-row">
+          <button id="upperBtn" class="active">MAYÚSCULAS</button>
+          <button id="italicBtn">Cursiva</button>
+          <button id="outlineBtn">Borde hueco</button>
+          <button id="shadowBtn" class="active">Sombra</button>
+        </div>
+
+        <div class="slider-row">
+          <label>
+            <span class="slider-label-top">Tamaño <span class="slider-val" id="sizeVal">78px</span></span>
+            <input type="range" id="sizeSlider" min="36" max="136" step="2" value="78" />
+          </label>
+          <label>
+            <span class="slider-label-top">Interlineado <span class="slider-val" id="lhVal">1.12</span></span>
+            <input type="range" id="lhSlider" min="0.86" max="1.65" step="0.02" value="1.12" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: STICKERS -->
+      <div class="tab-pane" id="tab-stickers">
+        <label>
+          Añadir stickers (ilustrados estilo pop / místico / gótico / Y2K)
+          <div class="sticker-grid" id="stickerPalette"></div>
+        </label>
+
+        <label>
+          Subir tu propio sticker (PNG transparente o foto)
+          <label class="upload-btn" for="stickerUploadInput">
+            ✦ Subir sticker propio
+          </label>
+          <input type="file" id="stickerUploadInput" accept="image/*" hidden />
+        </label>
+
+        <div class="active-sticker-box" id="selectedStickerBox" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="font-size:12px;">Sticker seleccionado</b>
+            <button id="deleteStickerBtn" style="background:#4a1d2a; border-color:#ff5f87;">🗑 Quitar</button>
+          </div>
+          <div class="slider-row">
+            <label>
+              <span class="slider-label-top">Tamaño <span class="slider-val" id="stkSizeVal">150px</span></span>
+              <input type="range" id="stkSizeSlider" min="50" max="420" step="5" value="150" />
+            </label>
+            <label>
+              <span class="slider-label-top">Rotación <span class="slider-val" id="stkRotVal">0°</span></span>
+              <input type="range" id="stkRotSlider" min="-180" max="180" step="2" value="0" />
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="clearStickersBtn">Limpiar todos los stickers</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: COLOR -->
+      <div class="tab-pane" id="tab-color">
+        <label>
+          Paletas rápidas
+          <div class="grid-2" id="paletteButtons"></div>
+        </label>
+
+        <label>
+          Colores exactos
+          <div class="color-pickers">
+            <div class="color-box">Fondo <input type="color" id="bgColorPicker" value="#faf4dc" /></div>
+            <div class="color-box">Texto <input type="color" id="inkColorPicker" value="#0a42b5" /></div>
+            <div class="color-box">Acento <input type="color" id="accentColorPicker" value="#c81d25" /></div>
+          </div>
+        </label>
+
+        <label>
+          Imagen de fondo (opcional)
+          <label class="upload-btn" for="bgImageInput">📷 Subir foto de fondo</label>
+          <input type="file" id="bgImageInput" accept="image/*" hidden />
+          <div class="btn-row">
+            <button id="clearImgBtn">Quitar foto</button>
+          </div>
+        </label>
+      </div>
+
+      <!-- TAB 5: EFECTOS -->
+      <div class="tab-pane" id="tab-efectos">
+        <div class="slider-row">
+          <label>
+            <span class="slider-label-top">Velocidad <span class="slider-val" id="speedVal">1.0x</span></span>
+            <input type="range" id="speedSlider" min="0" max="2.5" step="0.1" value="1" />
+          </label>
+          <label>
+            <span class="slider-label-top">Amplitud <span class="slider-val" id="ampVal">100%</span></span>
+            <input type="range" id="ampSlider" min="0.2" max="2" step="0.1" value="1" />
+          </label>
+        </div>
+
+        <div class="slider-row">
+          <label>
+            <span class="slider-label-top">Grano papel <span class="slider-val" id="grainVal">30%</span></span>
+            <input type="range" id="grainSlider" min="0" max="1" step="0.05" value="0.3" />
+          </label>
+          <label>
+            <span class="slider-label-top">Viñeta <span class="slider-val" id="vigVal">15%</span></span>
+            <input type="range" id="vigSlider" min="0" max="1" step="0.05" value="0.15" />
+          </label>
+        </div>
+
+        <div class="slider-row">
+          <label>
+            <span class="slider-label-top">Resplandor <span class="slider-val" id="glowVal">0%</span></span>
+            <input type="range" id="glowSlider" min="0" max="1" step="0.05" value="0" />
+          </label>
+          <label>
+            <span class="slider-label-top">Opacidad foto <span class="slider-val" id="imgOpVal">45%</span></span>
+            <input type="range" id="imgOpSlider" min="0.1" max="1" step="0.05" value="0.45" />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="scanlineBtn">Líneas CRT</button>
+          <button id="chromaBtn">Desfase RGB</button>
+          <button id="halftoneBtn">Textura Riso</button>
+        </div>
+      </div>
+
+      <button id="downloadPngBtn" class="export-btn">⬇ Descargar PNG (Alta Calidad)</button>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRESETS = [
+      {
+        name: "Riso Curioso",
+        desc: "Crema + Azul tinta",
+        bg: "#faf4dc", ink: "#0d43b8", accent: "#0d43b8",
+        font: "'Abril Fatface', serif", frame: "thin", pattern: "halftone",
+        mode: "wave", uppercase: true, phrase: "ALWAYS BE CURIOUS", sub: "WONDER MORE.", tag: "FEAR LESS."
+      },
+      {
+        name: "Maximalismo Rayas",
+        desc: "Rayas + Onda Pop",
+        bg: "#f9f3e3", ink: "#0e47b8", accent: "#9c191b",
+        font: "'Shrikhand', cursive", frame: "wavy", pattern: "stripes",
+        mode: "orbit", uppercase: true, phrase: "COOL PEOPLE LIVE HERE", sub: "POP EDITION", tag: "STAY BOLD"
+      },
+      {
+        name: "Victoriano",
+        desc: "Oro antiguo & crema",
+        bg: "#1f1814", ink: "#f3e6cf", accent: "#d4a85c",
+        font: "'Cinzel Decorative', Georgia, serif", frame: "victorian", pattern: "none",
+        mode: "echo", uppercase: true, phrase: "MEMENTO VIVERE", sub: "ANNO MDCCCLXXXVIII", tag: "COLECCIÓN REAL"
+      },
+      {
+        name: "Gótico Oscuro",
+        desc: "Blackletter & carmesí",
+        bg: "#0b090d", ink: "#f1e8ef", accent: "#b01e3a",
+        font: "'UnifrakturMaguntia', Georgia, serif", frame: "double", pattern: "none",
+        mode: "split", uppercase: false, phrase: "Nocturna & Eterna", sub: "CAPÍTULO IV", tag: "SOMBRAS · 00:00"
+      },
+      {
+        name: "Sazón Latino",
+        desc: "Amarillo & rojo",
+        bg: "#ffe600", ink: "#e81414", accent: "#e81414",
+        font: "'Anton', sans-serif", frame: "double", pattern: "none",
+        mode: "brutal", uppercase: true, phrase: "MUCHO SAZÓN", sub: "EDICIÓN 94'", tag: "ARTE PURO"
+      },
+      {
+        name: "Corazones Pop",
+        desc: "Rosa neón & amarillo",
+        bg: "#fffaf0", ink: "#ff1d76", accent: "#ffdf00",
+        font: "'Oswald', sans-serif", frame: "none", pattern: "hearts",
+        mode: "orbit", uppercase: true, phrase: "HAGAMOS LO QUE DIGA EL CORAZÓN", sub: "AMOR & RUIDO", tag: "VIVE INTENSO"
+      },
+      {
+        name: "Y2K Cielo",
+        desc: "Azul cielo & rosa 3D",
+        bg: "#4a78c2", ink: "#ff88c9", accent: "#74ff8b",
+        font: "'Rubik Bubbles', cursive", frame: "corners", pattern: "clouds",
+        mode: "spiral", uppercase: true, phrase: "CALL ME!!", sub: "2000s VIBES", tag: "ONLINE NOW"
+      },
+      {
+        name: "Minimalista",
+        desc: "Limpio editorial",
+        bg: "#f4f2ee", ink: "#141414", accent: "#7d776e",
+        font: "'Space Grotesk', sans-serif", frame: "thin", pattern: "grid",
+        mode: "orbit", uppercase: false, phrase: "Menos ruido, más intención.", sub: "01 · ESTUDIO", tag: "MINIMAL"
+      }
+    ];
+
+    const PALETTES = [
+      { name: "Dark Academia", bg: "#17120f", ink: "#f2e8d5", accent: "#d4a359" },
+      { name: "Tinta & Crema", bg: "#faf4dc", ink: "#0d43b8", accent: "#c81d25" },
+      { name: "Gótico Carmesí", bg: "#0d090c", ink: "#f3ecf2", accent: "#c91c3a" },
+      { name: "Pop Amarillo", bg: "#ffe600", ink: "#e61515", accent: "#121212" },
+      { name: "Lila Nocturno", bg: "#141024", ink: "#efeaff", accent: "#c49bff" },
+      { name: "Verde Salvia", bg: "#13201c", ink: "#e8f2ed", accent: "#88c9b0" }
+    ];
+
+    const STICKER_CATALOG = [
+      { id: "eyes", label: "Ojos Pop", emo: "👁️" },
+      { id: "phone", label: "Teléfono", emo: "☎️" },
+      { id: "star", label: "Estrella Y2K", emo: "⭐" },
+      { id: "brain", label: "Mente Pop", emo: "🧠" },
+      { id: "heart", label: "Corazón", emo: "💖" },
+      { id: "rose", label: "Rosa Gótica", emo: "🥀" },
+      { id: "crown", label: "Corona", emo: "👑" },
+      { id: "moon", label: "Luna", emo: "🌙" },
+      { id: "sparkle", label: "Destello", emo: "✨" },
+      { id: "skull", label: "Calavera", emo: "💀" },
+      { id: "bow", label: "Lazo", emo: "🎀" },
+      { id: "fire", label: "Llama", emo: "🔥" }
+    ];
+
+    const SAMPLE_PHRASES = [
+      "ALWAYS BE CURIOUS",
+      "COOL PEOPLE LIVE HERE",
+      "Lo que no se nombra también pesa",
+      "MEMENTO VIVERE",
+      "HAGAMOS LO QUE DIGA EL CORAZÓN",
+      "CALL ME!!",
+      "Nocturna & Eterna"
+    ];
+
+    const canvas = document.getElementById("posterCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let state = {
+      phrase: "ALWAYS BE CURIOUS",
+      subtitle: "WONDER MORE · EDITION 01",
+      tag: "FEAR LESS · STUDIO",
+      font: "'Abril Fatface', serif",
+      fontSize: 78,
+      lineHeight: 1.12,
+      uppercase: true,
+      italic: false,
+      outline: false,
+      shadow: true,
+      mode: "wave",
+      frame: "thin",
+      pattern: "halftone",
+      bg: "#faf4dc",
+      ink: "#0d43b8",
+      accent: "#c81d25",
+      ratio: "4x5",
+      speed: 1,
+      amp: 1,
+      grain: 0.3,
+      vignette: 0.15,
+      glow: 0,
+      imgOpacity: 0.45,
+      scanlines: false,
+      chroma: false,
+      halftone: false,
+      paused: false
+    };
+
+    let stickers = []; // { id, type, x, y, size, rot, emo, img? }
+    let selectedStickerId = null;
+    let dragging = null;
+    let bgImage = null;
+    let phase = 0;
+    let lastTime = performance.now();
+
+    // Textura de grano
+    const grainCanvas = document.createElement("canvas");
+    grainCanvas.width = 200;
+    grainCanvas.height = 200;
+    const gctx = grainCanvas.getContext("2d");
+    const imgData = gctx.createImageData(grainCanvas.width, grainCanvas.height);
+    for (let i = 0; i < imgData.data.length; i += 4) {
+      const v = Math.floor(Math.random() * 255);
+      imgData.data[i] = v; imgData.data[i + 1] = v; imgData.data[i + 2] = v; imgData.data[i + 3] = 28;
+    }
+    gctx.putImageData(imgData, 0, 0);
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function buildPresets() {
+      const box = document.getElementById("presetButtons");
+      box.innerHTML = "";
+      PRESETS.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "preset-card";
+        b.innerHTML = `<span>${p.name}</span><small>${p.desc}</small>`;
+        b.onclick = () => {
+          state.bg = p.bg;
+          state.ink = p.ink;
+          state.accent = p.accent;
+          state.font = p.font;
+          state.frame = p.frame;
+          state.pattern = p.pattern;
+          state.mode = p.mode;
+          state.uppercase = p.uppercase;
+          state.phrase = p.phrase;
+          state.subtitle = p.sub;
+          state.tag = p.tag;
+
+          document.getElementById("phraseInput").value = p.phrase;
+          document.getElementById("subtitleInput").value = p.sub;
+          document.getElementById("tagInput").value = p.tag;
+          document.getElementById("fontSelect").value = p.font;
+          document.getElementById("bgColorPicker").value = p.bg;
+          document.getElementById("inkColorPicker").value = p.ink;
+          document.getElementById("accentColorPicker").value = p.accent;
+          document.getElementById("upperBtn").classList.toggle("active", p.uppercase);
+          document.querySelectorAll("[data-frame]").forEach(el => el.classList.toggle("active", el.dataset.frame === p.frame));
+          document.querySelectorAll("[data-pattern]").forEach(el => el.classList.toggle("active", el.dataset.pattern === p.pattern));
+          document.querySelectorAll("[data-mode]").forEach(el => el.classList.toggle("active", el.dataset.mode === p.mode));
+          showToast(`Estilo "${p.name}" aplicado`);
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function buildPalettes() {
+      const box = document.getElementById("paletteButtons");
+      box.innerHTML = "";
+      PALETTES.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "preset-card";
+        b.innerHTML = `<span>${p.name}</span><small>${p.bg} · ${p.accent}</small>`;
+        b.onclick = () => {
+          state.bg = p.bg; state.ink = p.ink; state.accent = p.accent;
+          document.getElementById("bgColorPicker").value = p.bg;
+          document.getElementById("inkColorPicker").value = p.ink;
+          document.getElementById("accentColorPicker").value = p.accent;
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function buildStickerPalette() {
+      const box = document.getElementById("stickerPalette");
+      box.innerHTML = "";
+      STICKER_CATALOG.forEach((s) => {
+        const b = document.createElement("button");
+        b.className = "sticker-btn";
+        b.innerHTML = `<span class="emo">${s.emo}</span><span>${s.label}</span>`;
+        b.onclick = () => {
+          const stk = {
+            id: Date.now() + Math.random(),
+            type: s.id,
+            emo: s.emo,
+            x: canvas.width * (0.25 + Math.random() * 0.5),
+            y: canvas.height * (0.28 + Math.random() * 0.44),
+            size: 165,
+            rot: (Math.random() - 0.5) * 24
+          };
+          stickers.push(stk);
+          selectSticker(stk.id);
+          showToast(`Sticker "${s.label}" añadido`);
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function selectSticker(id) {
+      selectedStickerId = id;
+      const box = document.getElementById("selectedStickerBox");
+      const stk = stickers.find((s) => s.id === id);
+      if (!stk) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "grid";
+      document.getElementById("stkSizeSlider").value = stk.size;
+      document.getElementById("stkSizeVal").textContent = `${Math.round(stk.size)}px`;
+      document.getElementById("stkRotSlider").value = stk.rot;
+      document.getElementById("stkRotVal").textContent = `${Math.round(stk.rot)}°`;
+    }
+
+    function drawPattern(w, h) {
+      ctx.save();
+      if (state.pattern === "stripes") {
+        const sw = 76;
+        ctx.fillStyle = "#141215";
+        for (let x = 0; x < w; x += sw * 2) {
+          ctx.fillRect(x, 0, sw, h);
+        }
+      } else if (state.pattern === "hearts") {
+        ctx.fillStyle = state.accent;
+        ctx.globalAlpha = 0.65;
+        for (let y = 60; y < h; y += 160) {
+          for (let x = 60; x < w; x += 150) {
+            ctx.font = "90px serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("♥", x + ((y / 160) % 2 ? 40 : 0), y);
+          }
+        }
+      } else if (state.pattern === "grid") {
+        ctx.strokeStyle = state.accent;
+        ctx.globalAlpha = 0.16;
+        ctx.lineWidth = 1.5;
+        for (let x = 0; x < w; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      } else if (state.pattern === "halftone") {
+        ctx.fillStyle = state.ink;
+        ctx.globalAlpha = 0.06;
+        for (let y = 20; y < h; y += 28) {
+          for (let x = 20; x < w; x += 28) {
+            ctx.beginPath();
+            ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else if (state.pattern === "clouds") {
+        ctx.fillStyle = "rgba(255,255,255,0.28)";
+        for (let i = 0; i < 8; i++) {
+          const cx = ((i * 210 + phase * 18) % (w + 260)) - 130;
+          const cy = 120 + (i % 4) * 290;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 90, 0, Math.PI * 2);
+          ctx.arc(cx + 70, cy + 10, 72, 0, Math.PI * 2);
+          ctx.arc(cx - 65, cy + 20, 62, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawFrame(w, h) {
+      ctx.save();
+      ctx.strokeStyle = state.accent;
+      ctx.fillStyle = state.accent;
+      const m = 42;
+
+      if (state.frame === "thin") {
+        ctx.lineWidth = 4;
+        ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+      } else if (state.frame === "double") {
+        ctx.lineWidth = 4;
+        ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(m + 14, m + 14, w - (m + 14) * 2, h - (m + 14) * 2);
+      } else if (state.frame === "victorian") {
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(m + 18, m + 18, w - (m + 18) * 2, h - (m + 18) * 2);
+        ctx.font = "44px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        [[m + 18, m + 18], [w - m - 18, m + 18], [m + 18, h - m - 18], [w - m - 18, h - m - 18]].forEach(([x, y]) => {
+          ctx.fillText("❦", x, y);
+        });
+      } else if (state.frame === "wavy") {
+        ctx.fillStyle = state.bg;
+        ctx.strokeStyle = state.accent;
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        const cx = w / 2, cy = h / 2;
+        const rx = w * 0.36, ry = h * 0.37;
+        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.05) {
+          const wave = Math.sin(a * 16 + phase * 1.2) * 24;
+          const x = cx + Math.cos(a) * (rx + wave);
+          const y = cy + Math.sin(a) * (ry + wave);
+          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (state.frame === "corners") {
+        ctx.lineWidth = 6;
+        const len = 64;
+        [[m, m, 1, 1], [w - m, m, -1, 1], [m, h - m, 1, -1], [w - m, h - m, -1, -1]].forEach(([x, y, dx, dy]) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y + dy * len);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x + dx * len, y);
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+
+    function buildFont(size) {
+      const style = state.italic ? "italic " : "";
+      const heavy = ["Anton", "Bebas Neue", "Shrikhand", "Rubik Bubbles", "Abril Fatface", "UnifrakturMaguntia"].some(f => state.font.includes(f));
+      const weight = heavy ? "400" : "700";
+      return `${style}${weight} ${size}px ${state.font}`;
+    }
+
+    function wrapLines(text, maxWidth, fontSize) {
+      ctx.font = buildFont(fontSize);
+      const words = (text || " ").trim().split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawMainText(text, x, y, color, fontSize, alpha = 1) {
+      ctx.save();
+      ctx.font = buildFont(fontSize);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.globalAlpha = alpha;
+
+      if (state.shadow) {
+        ctx.shadowColor = "rgba(0,0,0,0.32)";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 8;
+      }
+      if (state.glow > 0) {
+        ctx.shadowColor = state.accent;
+        ctx.shadowBlur = state.glow * 38;
+      }
+      if (state.chroma) {
+        const shift = 5 + Math.sin(phase * 3) * 2;
+        ctx.fillStyle = "rgba(255, 50, 110, 0.55)";
+        ctx.fillText(text, x - shift, y);
+        ctx.fillStyle = "rgba(40, 220, 255, 0.55)";
+        ctx.fillText(text, x + shift, y);
+      }
+      if (state.outline) {
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = color;
+        ctx.strokeText(text, x, y);
+      } else {
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y);
+      }
+      ctx.restore();
+    }
+
+    function drawStickers() {
+      stickers.forEach((stk) => {
+        ctx.save();
+        ctx.translate(stk.x, stk.y);
+        ctx.rotate((stk.rot * Math.PI) / 180);
+
+        if (stk.img) {
+          const r = stk.img.width / stk.img.height;
+          const dw = stk.size;
+          const dh = dw / r;
+          ctx.drawImage(stk.img, -dw / 2, -dh / 2, dw, dh);
+        } else {
+          // Borde sticker blanco + sombra suave
+          ctx.shadowColor = "rgba(0,0,0,0.35)";
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 6;
+          ctx.font = `${stk.size}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.lineWidth = 10;
+          ctx.strokeStyle = "#ffffff";
+          ctx.strokeText(stk.emo, 0, 0);
+          ctx.fillText(stk.emo, 0, 0);
+        }
+
+        // Indicador si está seleccionado
+        if (stk.id === selectedStickerId && !dragging) {
+          ctx.shadowColor = "transparent";
+          ctx.strokeStyle = "#e5b567";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 6]);
+          ctx.strokeRect(-stk.size * 0.56, -stk.size * 0.56, stk.size * 1.12, stk.size * 1.12);
+        }
+        ctx.restore();
+      });
+    }
+
+    function drawPoster() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.fillStyle = state.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      if (bgImage) {
+        ctx.save();
+        ctx.globalAlpha = state.imgOpacity;
+        const scale = Math.max(w / bgImage.width, h / bgImage.height);
+        ctx.drawImage(bgImage, (w - bgImage.width * scale) / 2, (h - bgImage.height * scale) / 2, bgImage.width * scale, bgImage.height * scale);
+        ctx.restore();
+      }
+
+      drawPattern(w, h);
+      drawFrame(w, h);
+
+      // Subtítulo superior
+      if (state.subtitle.trim()) {
+        ctx.save();
+        ctx.fillStyle = state.accent;
+        ctx.font = "700 22px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(state.subtitle.trim().toUpperCase(), cx, 108);
+        ctx.restore();
+      }
+
+      const raw = state.phrase.trim() || "POSTER STUDIO";
+      const displayText = state.uppercase ? raw.toUpperCase() : raw;
+      const fs = state.fontSize;
+      const lh = fs * state.lineHeight;
+      const lines = wrapLines(displayText, w - 220, fs);
+
+      if (state.mode === "orbit") {
+        lines.forEach((ln, i) => {
+          const offsetY = (i - (lines.length - 1) / 2) * lh;
+          const swayX = Math.sin(phase * 1.4 + i * 0.85) * 24 * state.amp;
+          drawMainText(ln, cx + swayX, cy + offsetY, state.ink, fs, 1);
+        });
+      } else if (state.mode === "wave") {
+        lines.forEach((ln, i) => {
+          const offsetY = (i - (lines.length - 1) / 2) * lh;
+          const shift = Math.cos(phase * 1.6 + i * 0.7) * 38 * state.amp;
+          drawMainText(ln, cx + shift, cy + offsetY, state.ink, fs, 1);
+        });
+      } else if (state.mode === "brutal") {
+        const rows = 7;
+        for (let r = 0; r < rows; r++) {
+          const y = 210 + r * ((h - 420) / (rows - 1));
+          const drift = ((Math.sin(phase + r) * 0.5 + 0.5) * 90 - 45) * (r % 2 === 0 ? 1 : -1) * state.amp;
+          drawMainText(displayText, cx + drift, y, r === 3 ? state.ink : state.accent, r === 3 ? fs : Math.max(36, fs * 0.72), r === 3 ? 1 : 0.22);
+        }
+      } else if (state.mode === "echo") {
+        for (let e = 5; e >= 1; e--) {
+          const dy = (e - 5) * (24 + Math.sin(phase * 1.5) * 12 * state.amp);
+          lines.forEach((ln, i) => {
+            drawMainText(ln, cx, cy + dy + (i - (lines.length - 1) / 2) * lh, e === 5 ? state.ink : state.accent, fs, e === 5 ? 1 : 0.16 * (e / 5));
+          });
+        }
+      } else if (state.mode === "spiral") {
+        lines.forEach((ln, i) => {
+          const ang = phase * 0.9 + i * 0.9;
+          ctx.save();
+          ctx.translate(cx + Math.cos(ang) * 26 * state.amp, cy + Math.sin(ang) * 16 * state.amp + (i - (lines.length - 1) / 2) * lh);
+          ctx.rotate(Math.sin(phase + i * 0.6) * 0.04 * state.amp);
+          drawMainText(ln, 0, 0, state.ink, fs, 1);
+          ctx.restore();
+        });
+      } else if (state.mode === "split") {
+        lines.forEach((ln, i) => {
+          const offsetY = (i - (lines.length - 1) / 2) * lh;
+          const sep = (Math.sin(phase * 1.4) * 0.5 + 0.5) * 24 * state.amp;
+          drawMainText(ln, cx - sep, cy + offsetY, state.accent, fs, 0.35);
+          drawMainText(ln, cx + sep, cy + offsetY, state.ink, fs, 1);
+        });
+      }
+
+      // Stickers encima
+      drawStickers();
+
+      // Efectos finales
+      if (state.scanlines) {
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        for (let y = 0; y < h; y += 6) ctx.fillRect(0, y, w, 2);
+        ctx.restore();
+      }
+      if (state.halftone) {
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.08)";
+        for (let y = 8; y < h; y += 16) for (let x = 8; x < w; x += 16) ctx.fillRect(x, y, 3, 3);
+        ctx.restore();
+      }
+      if (state.vignette > 0) {
+        const vig = ctx.createRadialGradient(cx, cy, w * 0.24, cx, cy, Math.max(w, h) * 0.72);
+        vig.addColorStop(0, "rgba(0,0,0,0)");
+        vig.addColorStop(1, `rgba(0,0,0,${state.vignette * 0.78})`);
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+      }
+      if (state.grain > 0) {
+        const pat = ctx.createPattern(grainCanvas, "repeat");
+        if (pat) {
+          ctx.save();
+          ctx.globalAlpha = state.grain * 0.7;
+          ctx.fillStyle = pat;
+          ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        }
+      }
+
+      // Firma inferior
+      if (state.tag.trim()) {
+        ctx.save();
+        ctx.fillStyle = state.accent;
+        ctx.font = "700 22px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(state.tag.trim().toUpperCase(), cx, h - 84);
+        ctx.restore();
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      if (!state.paused) phase += dt * state.speed * 1.35;
+      drawPoster();
+      requestAnimationFrame(tick);
+    }
+
+    // Arrastrar stickers en el canvas
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function onPointerDown(e) {
+      const pos = getPointerPos(e);
+      for (let i = stickers.length - 1; i >= 0; i--) {
+        const s = stickers[i];
+        const dist = Math.hypot(pos.x - s.x, pos.y - s.y);
+        if (dist <= s.size * 0.65) {
+          dragging = { id: s.id, dx: pos.x - s.x, dy: pos.y - s.y };
+          selectSticker(s.id);
+          // Subir al frente
+          stickers.splice(i, 1);
+          stickers.push(s);
+          return;
+        }
+      }
+      selectSticker(null);
+    }
+
+    function onPointerMove(e) {
+      if (!dragging) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getPointerPos(e);
+      const s = stickers.find((k) => k.id === dragging.id);
+      if (s) {
+        s.x = pos.x - dragging.dx;
+        s.y = pos.y - dragging.dy;
+      }
+    }
+
+    function onPointerUp() {
+      dragging = null;
+    }
+
+    canvas.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("mousemove", onPointerMove);
+    window.addEventListener("mouseup", onPointerUp);
+    canvas.addEventListener("touchstart", onPointerDown, { passive: false });
+    window.addEventListener("touchmove", onPointerMove, { passive: false });
+    window.addEventListener("touchend", onPointerUp);
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      };
+    });
+
+    // Inputs y controles
+    document.getElementById("phraseInput").addEventListener("input", (e) => state.phrase = e.target.value);
+    document.getElementById("subtitleInput").addEventListener("input", (e) => state.subtitle = e.target.value);
+    document.getElementById("tagInput").addEventListener("input", (e) => state.tag = e.target.value);
+    document.getElementById("fontSelect").addEventListener("change", (e) => state.font = e.target.value);
+    document.getElementById("bgColorPicker").addEventListener("input", (e) => state.bg = e.target.value);
+    document.getElementById("inkColorPicker").addEventListener("input", (e) => state.ink = e.target.value);
+    document.getElementById("accentColorPicker").addEventListener("input", (e) => state.accent = e.target.value);
+
+    const bindToggle = (id, key) => {
+      document.getElementById(id).onclick = (e) => {
+        state[key] = !state[key];
+        e.target.classList.toggle("active", state[key]);
+      };
+    };
+    bindToggle("upperBtn", "uppercase");
+    bindToggle("italicBtn", "italic");
+    bindToggle("outlineBtn", "outline");
+    bindToggle("shadowBtn", "shadow");
+    bindToggle("scanlineBtn", "scanlines");
+    bindToggle("chromaBtn", "chroma");
+    bindToggle("halftoneBtn", "halftone");
+
+    const bindGroup = (selector, attr, key) => {
+      document.querySelectorAll(selector).forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll(selector).forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[key] = btn.dataset[attr];
+        };
+      });
+    };
+    bindGroup("[data-mode]", "mode", "mode");
+    bindGroup("[data-frame]", "frame", "frame");
+    bindGroup("[data-pattern]", "pattern", "pattern");
+
+    const bindSlider = (id, valId, key, fmt) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        state[key] = parseFloat(e.target.value);
+        document.getElementById(valId).textContent = fmt(state[key]);
+      });
+    };
+    bindSlider("sizeSlider", "sizeVal", "fontSize", v => `${v}px`);
+    bindSlider("lhSlider", "lhVal", "lineHeight", v => v.toFixed(2));
+    bindSlider("speedSlider", "speedVal", "speed", v => `${v.toFixed(1)}x`);
+    bindSlider("ampSlider", "ampVal", "amp", v => `${Math.round(v * 100)}%`);
+    bindSlider("grainSlider", "grainVal", "grain", v => `${Math.round(v * 100)}%`);
+    bindSlider("vigSlider", "vigVal", "vignette", v => `${Math.round(v * 100)}%`);
+    bindSlider("glowSlider", "glowVal", "glow", v => `${Math.round(v * 100)}%`);
+    bindSlider("imgOpSlider", "imgOpVal", "imgOpacity", v => `${Math.round(v * 100)}%`);
+
+    // Controles del sticker seleccionado
+    document.getElementById("stkSizeSlider").addEventListener("input", (e) => {
+      const s = stickers.find(k => k.id === selectedStickerId);
+      if (s) {
+        s.size = parseFloat(e.target.value);
+        document.getElementById("stkSizeVal").textContent = `${Math.round(s.size)}px`;
+      }
+    });
+    document.getElementById("stkRotSlider").addEventListener("input", (e) => {
+      const s = stickers.find(k => k.id === selectedStickerId);
+      if (s) {
+        s.rot = parseFloat(e.target.value);
+        document.getElementById("stkRotVal").textContent = `${Math.round(s.rot)}°`;
+      }
+    });
+    document.getElementById("deleteStickerBtn").onclick = () => {
+      stickers = stickers.filter(k => k.id !== selectedStickerId);
+      selectSticker(null);
+      showToast("Sticker eliminado");
+    };
+    document.getElementById("clearStickersBtn").onclick = () => {
+      stickers = [];
+      selectSticker(null);
+      showToast("Stickers limpiados");
+    };
+
+    // Subir sticker propio
+    document.getElementById("stickerUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const stk = {
+            id: Date.now() + Math.random(),
+            type: "custom",
+            img,
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            size: 240,
+            rot: 0
+          };
+          stickers.push(stk);
+          selectSticker(stk.id);
+          showToast("Sticker propio añadido");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Subir foto de fondo
+    document.getElementById("bgImageInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => { bgImage = img; showToast("Foto de fondo cargada"); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("clearImgBtn").onclick = () => {
+      bgImage = null; document.getElementById("bgImageInput").value = ""; showToast("Foto quitada");
+    };
+
+    // Proporción
+    document.querySelectorAll("[data-ratio]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-ratio]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.ratio = btn.dataset.ratio;
+        if (state.ratio === "9x16") {
+          canvas.width = 1080; canvas.height = 1920;
+          document.getElementById("formatLabel").textContent = "9:16 · Historia (1080×1920)";
+        } else if (state.ratio === "1x1") {
+          canvas.width = 1080; canvas.height = 1080;
+          document.getElementById("formatLabel").textContent = "1:1 · Cuadrado (1080×1080)";
+        } else {
+          canvas.width = 1080; canvas.height = 1350;
+          document.getElementById("formatLabel").textContent = "4:5 · Póster (1080×1350)";
+        }
+      };
+    });
+
+    // Acciones rápidas
+    const pauseBtn = document.getElementById("pauseBtn");
+    pauseBtn.onclick = () => {
+      state.paused = !state.paused;
+      pauseBtn.classList.toggle("active", !state.paused);
+      pauseBtn.textContent = state.paused ? "▶ Reanudar" : "⏸ Pausar";
+    };
+    document.getElementById("shufflePhraseBtn").onclick = () => {
+      const next = SAMPLE_PHRASES[Math.floor(Math.random() * SAMPLE_PHRASES.length)];
+      state.phrase = next;
+      document.getElementById("phraseInput").value = next;
+    };
+    document.getElementById("randomAllBtn").onclick = () => {
+      const p = PRESETS[Math.floor(Math.random() * PRESETS.length)];
+      state.bg = p.bg; state.ink = p.ink; state.accent = p.accent;
+      state.font = p.font; state.frame = p.frame; state.pattern = p.pattern; state.mode = p.mode;
+      document.getElementById("fontSelect").value = p.font;
+      document.getElementById("bgColorPicker").value = p.bg;
+      document.getElementById("inkColorPicker").value = p.ink;
+      document.getElementById("accentColorPicker").value = p.accent;
+      showToast(`Estilo "${p.name}" aplicado`);
+    };
+
+    // Descargar PNG (quitando el recuadro de selección primero)
+    document.getElementById("downloadPngBtn").onclick = () => {
+      const prev = selectedStickerId;
+      selectedStickerId = null;
+      drawPoster();
+      const link = document.createElement("a");
+      link.download = `poster-ultra-${state.ratio}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      selectedStickerId = prev;
+      showToast("Póster PNG descargado");
+    };
+
+    buildPresets();
+    buildPalettes();
+    buildStickerPalette();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
